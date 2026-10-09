@@ -12,12 +12,12 @@ Summary:	Kirigami app-components library
 Summary(pl.UTF-8):	Biblioteka Kirigami App Components
 # not strictly part of framework, but closely bound to KF6 (and cmake config is named KF6KirigamiAddons)
 Name:		kf6-kirigami-app-components
-Version:	1.0.2
+Version:	1.1.1
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/kirigami-app-components/%{kfname}-%{version}.tar.xz
-# Source0-md5:	3f4bcfb1da6c0d86df453f1cee81d960
+# Source0-md5:	f93a599963f7616a2c5422c9a592fa50
 URL:		https://kde.org/
 BuildRequires:	Qt6Core-devel >= %{qt_ver}
 BuildRequires:	Qt6Gui-devel >= %{qt_ver}
@@ -102,13 +102,15 @@ rm -rf $RPM_BUILD_ROOT
 
 %ninja_install -C build
 
+%find_lang %{kfname} --all-name --with-kde
+
 %clean
 rm -rf $RPM_BUILD_ROOT
 
 %post	-p /sbin/ldconfig
 %postun	-p /sbin/ldconfig
 
-%files
+%files -f %{kfname}.lang
 %defattr(644,root,root,755)
 %{_libdir}/libKirigamiActionCollection.so.*.*.*
 %ghost %{_libdir}/libKirigamiActionCollection.so.6
